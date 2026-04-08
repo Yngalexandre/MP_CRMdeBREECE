@@ -1,0 +1,21 @@
+# Dependency directories
+node_modules/
+client/node_modules/
+
+# Environment variables
+.env
+config/.env
+client/.env
+
+# Build / Production
+dist/
+client/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System files
+.DS_Store
+Thumbs.db
