@@ -55,13 +55,10 @@ module.exports.signIn = async (req, res) => {
     }
 }
 
-// On remplace le cookie par une chaîne vide et on le fait expirer immédiatement
+// Déconnexion complète et forcée
 module.exports.logout = (req, res) => {
-    res.cookie('jwt', '', { 
-        httpOnly: true, 
-        expires: new Date(0), 
-        path: '/' 
-    }); 
+    res.clearCookie('jwt', { path: '/' });
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate'); // Empêche le navigateur de garder la session en mémoire
     res.status(200).json({ message: 'Déconnexion réussie' });
 }
 
