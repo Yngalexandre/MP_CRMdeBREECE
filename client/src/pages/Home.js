@@ -6,7 +6,6 @@ import ContactForm from '../components/Contacts/ContactForm';
 
 const Home = () => {
   const uid = useContext(UidContext);
-  console.log("Etat UID dans Home :", uid);
 
   return uid ? (
     <div className="home-dashboard">

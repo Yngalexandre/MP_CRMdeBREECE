@@ -14,12 +14,11 @@ const App = () => {
         withCredentials: true
       })
       .then((res) => {
-        console.log("Flux Auth - ID reçu :", res.data);
         if (res.data && res.data !== 'No token') {
           setUid(res.data);
         }
       })
-      .catch((err) => console.log("Flux Auth - Session non trouvée"));
+      .catch((err) => {});
     };
     fetchToken();
   }, [uid]);
