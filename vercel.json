@@ -9,13 +9,19 @@
       "src": "client/package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "build"
+        "distDir": "build",
+        "installCommand": "npm install",
+        "buildCommand": "CI=false npm run build"
       }
     }
   ],
   "rewrites": [
     {
       "source": "/api/(.*)",
+      "destination": "/server.js"
+    },
+    {
+      "source": "/jwtid",
       "destination": "/server.js"
     },
     {

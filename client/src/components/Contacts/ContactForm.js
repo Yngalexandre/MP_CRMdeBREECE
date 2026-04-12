@@ -1,6 +1,5 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import axios from 'axios';
-import { UidContext } from '../AppContext';
 
 const ContactForm = () => {
     const [lastname, setLastname] = useState('');
