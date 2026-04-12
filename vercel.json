@@ -22,10 +22,5 @@
       "source": "/(.*)",
       "destination": "/client/$1"
     }
-  ],
-  "env": {
-    "TOKEN_SECRET": "@token_secret",
-    "DB_user_mdp": "@db_user_mdp",
-    "GOOGLE_CLIENT_ID": "@google_client_id"
-  }
+  ]
 }
