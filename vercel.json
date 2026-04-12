@@ -21,10 +21,6 @@
       "destination": "/server.js"
     },
     {
-      "source": "/jwtid",
-      "destination": "/server.js"
-    },
-    {
       "source": "/(.*)",
       "destination": "/client/$1"
     }

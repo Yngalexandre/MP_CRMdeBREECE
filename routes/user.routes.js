@@ -1,8 +1,12 @@
 const router = require('express').Router();
 const authController = require('../controllers/auth.controller.js');
 const userController = require('../controllers/user.controller.js');
+const { requireAuth } = require('../middleware/auth.middleware.js');
 
 // AUTH ROUTES
+router.get("/jwtid", requireAuth, (req, res) => {
+    res.status(200).send(res.locals.user._id.toString());
+});
 router.post("/register", authController.signUp);  
 router.post("/login", authController.signIn); 
 router.get("/logout", authController.logout);

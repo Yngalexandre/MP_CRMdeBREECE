@@ -21,14 +21,6 @@ app.use(cors({
 // Jwt check for every request (identification de l'utilisateur)
 app.use(checkUser);
 
-app.get('/jwtid', requireAuth, (req, res) => {
-  if (res.locals.user) {
-    res.status(200).send(res.locals.user._id.toString());
-  } else {
-    res.status(200).send('No token');
-  }
-});
-
 // Routes
 app.use('/api/user', userRoutes);
 app.use('/api/contact', contactRoutes);

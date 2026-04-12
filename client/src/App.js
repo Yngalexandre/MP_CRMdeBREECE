@@ -10,15 +10,16 @@ const App = () => {
     const fetchToken = async () => {
       await axios({
         method: "get",
-        url: `${process.env.REACT_APP_API_URL}jwtid`,
+        url: `${process.env.REACT_APP_API_URL}api/user/jwtid`,
         withCredentials: true
       })
       .then((res) => {
+        console.log("Flux Auth - ID reçu :", res.data);
         if (res.data && res.data !== 'No token') {
           setUid(res.data);
         }
       })
-      .catch((err) => console.log("No token"));
+      .catch((err) => console.log("Flux Auth - Session non trouvée"));
     };
     fetchToken();
   }, [uid]);
