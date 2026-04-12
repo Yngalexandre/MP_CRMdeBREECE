@@ -8,19 +8,15 @@ const ContactList = () => {
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
-  const uid = useContext(UidContext);
-
   useEffect(() => {
-    if (uid) {
-      axios({
-        method: "get",
-        url: `${process.env.REACT_APP_API_URL}api/contact`,
-        withCredentials: true
-      })
-      .then((res) => setContacts(res.data))
-      .catch((err) => console.log(err));
-    }
-  }, [uid]);
+    axios({
+      method: "get",
+      url: `${process.env.REACT_APP_API_URL}api/contact`,
+      withCredentials: true
+    })
+    .then((res) => setContacts(res.data))
+    .catch((err) => console.log(err));
+  }, []);
 
   const filteredContacts = contacts.filter(contact => {
     const fullName = `${contact.firstname} ${contact.lastname}`.toLowerCase();

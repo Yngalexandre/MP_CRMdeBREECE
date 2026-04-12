@@ -13,7 +13,7 @@ const Home = () => {
       <header className="dashboard-header">
         <div className="header-text">
           <h1>Dashboard CRM</h1>
-          <p>Bienvenue dans votre outil de gestion de contacts personnel.</p>
+          <p>Bienvenue dans votre outil de gestion de contacts partagé.</p>
         </div>
       </header>
       

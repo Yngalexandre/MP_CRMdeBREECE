@@ -15,7 +15,6 @@ const ContactForm = () => {
     const [status, setStatus] = useState('actif');
     const [notes, setNotes] = useState('');
     const [showForm, setShowForm] = useState(false);
-    const uid = useContext(UidContext);
 
     const handlePost = async (e) => {
         e.preventDefault();

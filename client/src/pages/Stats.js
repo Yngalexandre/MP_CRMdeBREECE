@@ -9,7 +9,6 @@ import {
 
 const Stats = () => {
   const [contacts, setContacts] = useState([]);
-  const uid = useContext(UidContext);
 
   useEffect(() => {
     axios({
