@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { UidContext } from '../components/AppContext';
 import Profil from './Profil';
-import axios from 'axios';
 import ContactList from '../components/Contacts/ContactList';
 import ContactForm from '../components/Contacts/ContactForm';
 

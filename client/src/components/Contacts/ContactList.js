@@ -1,6 +1,5 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { UidContext } from '../AppContext';
 import ContactCard from './ContactCard';
 
 const ContactList = () => {
