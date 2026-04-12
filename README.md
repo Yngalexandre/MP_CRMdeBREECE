@@ -1,17 +1,17 @@
-# 🦈 BREECE SHARK - CRM Collaboratif
+# BREECE SHARK - CRM Collaboratif
 
 Bienvenue dans le **Breece Shark CRM**, un outil de gestion de contacts puissant, collaboratif et prêt pour le déploiement moderne. Ce projet a été conçu pour permettre à une équipe de partager une base de données de contacts unique, tout en sécurisant l'accès via Google Auth et une authentification classique.
 
-## 🚀 Fonctionnalités Clés
-- **🤝 Mode Collaboratif** : Tous les utilisateurs connectés partagent la même liste de contacts.
-- **🔐 Double Authentification** : Connexion classique (Email/MDP) ou connexion ultra-rapide avec **Google Auth**.
-- **📊 Statistiques Intégrées** : Visualisation dynamique de la base de contacts (KPIs, graphiques Recharts).
-- **🐳 Dockerisé** : Launch pack complet pour un déploiement local identique sur n'importe quel OS.
-- **☁️ Cloud Ready** : Configuré pour un déploiement continu sur **Vercel**.
+## Fonctionnalités Clés
+- **Mode Collaboratif** : Tous les utilisateurs connectés partagent la même liste de contacts.
+- **Double Authentification** : Connexion classique (Email/MDP) ou connexion ultra-rapide avec **Google Auth**.
+- **Statistiques Intégrées** : Visualisation dynamique de la base de contacts (KPIs, graphiques Recharts).
+- **Dockerisé** : Launch pack complet pour un déploiement local identique sur n'importe quel OS.
+- **Cloud Ready** : Configuré pour un déploiement continu sur **Vercel**.
 
 ---
 
-## 🛠️ Installation & Lancement Local (Docker)
+## Installation & Lancement Local (Docker)
 
 Le projet est entièrement conteneurisé. Pour le lancer sur votre machine :
 
@@ -26,14 +26,14 @@ Le projet est entièrement conteneurisé. Pour le lancer sur votre machine :
 
 ---
 
-## 🌐 Déploiement Cloud (Vercel)
+## Déploiement Cloud (Vercel)
 
 L'application est déployée en direct.
-👉 **Lien du site** : [A REMPLIR PAR L'UTILISATEUR]
+**Lien du site** : https://mp-crm-de-breece.vercel.app/
 
 ---
 
-## ⚙️ Configuration (Variables d'environnement)
+## Configuration (Variables d'environnement)
 
 Pour que l'application fonctionne, les variables suivantes doivent être configurées (dans le fichier `.env` ou sur le dashboard Vercel) :
 
@@ -44,7 +44,7 @@ Pour que l'application fonctionne, les variables suivantes doivent être configu
 
 ---
 
-## 👨‍💻 Technologies utilisées
+## Technologies utilisées
 - **Frontend** : ReactJS, Recharts, SCSS.
 - **Backend** : NodeJS, ExpressJS.
 - **Base de données** : MongoDB Atlas.

@@ -4,6 +4,7 @@ const { signUpErrors, signInErrors} = require('../utils/errors.utils'); // Impor
 const { OAuth2Client } = require('google-auth-library');
 const nodemailer = require('nodemailer');
 const bcrypt = require('bcrypt');
+const sgMail = require('@sendgrid/mail');
 
 
 
@@ -110,7 +111,7 @@ module.exports.googleAuth = async (req, res) => {
     }
 }
 
-// ============== MOT DE PASSE OUBLIÉ ==============
+// ============== MOT DE PASSE OUBLIÉ (SENDGRID) ==============
 module.exports.forgotPassword = async (req, res) => {
     const { email } = req.body;
     try {
@@ -119,40 +120,43 @@ module.exports.forgotPassword = async (req, res) => {
             return res.status(200).json({ message: "Si l'email existe, un lien a été envoyé." });
         }
 
-        // Créer un token temporaire très basique (en production, utiliser crypto)
+        // Créer un token temporaire (1h)
         const resetToken = jwt.sign({ id: user._id }, process.env.TOKEN_SECRET, { expiresIn: "1h" });
         user.resetPasswordToken = resetToken;
-        user.resetPasswordExpires = Date.now() + 3600000; // 1 heure
+        user.resetPasswordExpires = Date.now() + 3600000; 
         await user.save();
 
-        // Configuration Nodemailer (Remplacer par SendGrid si demandé dans .env)
-        const transporter = nodemailer.createTransport({
-            service: 'gmail', // Tu pourras changer par sendgrid plus tard
-            auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASS
-            }
-        });
+        const resetUrl = `${req.get('origin')}/reset-password/${resetToken}`;
 
-        // Simulons dans la console s'il n'y a pas d'email configuré
-        if (!process.env.EMAIL_USER) {
-            console.log(`[SIMULATION EMAIL] Lien de réinitialisation vers ${email} : http://localhost:3000/reset-password/${resetToken}`);
-            return res.status(200).json({ message: "Lien envoyé (simulé en console)." });
+        if (process.env.SENDGRID_API_KEY) {
+            sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+            const msg = {
+                to: user.email,
+                from: process.env.EMAIL_FROM, // Doit être validé dans SendGrid
+                subject: 'Réinitialisation de votre mot de passe (CRM Breece)',
+                text: `Cliquez sur le lien suivant pour réinitialiser : ${resetUrl} \n\n Ce lien expire dans 1 heure.`,
+                html: `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
+                        <h2 style="color: #2ecc71;">BREECE Shark CRM</h2>
+                        <p>Bonjour,</p>
+                        <p>Vous avez demandé la réinitialisation de votre mot de passe. Cliquez sur le bouton ci-dessous pour continuer :</p>
+                        <a href="${resetUrl}" style="display: inline-block; padding: 10px 20px; background-color: #2ecc71; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px;">Réinitialiser mon mot de passe</a>
+                        <p style="margin-top: 20px; font-size: 12px; color: #777;">Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email.</p>
+                    </div>
+                `,
+            };
+            await sgMail.send(msg);
+            console.log(`Email SendGrid envoyé à ${email}`);
+            return res.status(200).json({ message: "Lien de réinitialisation envoyé par email." });
+        } else {
+            // Fallback Simulation si pas de clé API
+            console.log(`[SIMULATION] Lien reset : ${resetUrl}`);
+            return res.status(200).json({ message: "Lien généré (simulé en console car clé API manquante)." });
         }
 
-        const mailOptions = {
-            from: process.env.EMAIL_USER,
-            to: user.email,
-            subject: 'Réinitialisation de votre mot de passe (CRM Breece)',
-            text: `Cliquez sur le lien suivant pour réinitialiser : http://localhost:3000/reset-password/${resetToken} \n\n Ce lien expire dans 1 heure.`
-        };
-
-        await transporter.sendMail(mailOptions);
-        res.status(200).json({ message: "Lien de réinitialisation envoyé." });
-
     } catch (err) {
-        console.log(err);
-        res.status(500).json({ error: "Erreur serveur email = " + err });
+        console.error(err);
+        res.status(500).json({ error: "Erreur lors de l'envoi de l'email." });
     }
 }
 
