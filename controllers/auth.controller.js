@@ -42,8 +42,11 @@ module.exports.signIn = async (req, res) => {
         //Génération du token
         const token = createToken(user._id);
         // (nom du cookie, valeur, options)
-        res.cookie('jwt', token, { httpOnly: true, maxAge: 3 * 24 * 60 * 60 * 1000 // 3 jours en millisecondes
-        }); //nom du cookie, valeur, options
+        res.cookie('jwt', token, { 
+            httpOnly: true, 
+            maxAge: 3 * 24 * 60 * 60 * 1000,
+            path: '/'
+        }); 
         res.status(200).json({ user: user._id });
 
     } catch(err){
@@ -52,9 +55,13 @@ module.exports.signIn = async (req, res) => {
     }
 }
 
-// On remplace le cookie par une chaîne vide et on le fait expirer rapidement
+// On remplace le cookie par une chaîne vide et on le fait expirer immédiatement
 module.exports.logout = (req, res) => {
-    res.cookie('jwt', '', { maxAge: 1 }); 
+    res.cookie('jwt', '', { 
+        httpOnly: true, 
+        expires: new Date(0), 
+        path: '/' 
+    }); 
     res.status(200).json({ message: 'Déconnexion réussie' });
 }
 
@@ -93,7 +100,11 @@ module.exports.googleAuth = async (req, res) => {
 
         // On le connecte (on génère le JWT commun)
         const jwtToken = createToken(user._id);
-        res.cookie('jwt', jwtToken, { httpOnly: true, maxAge: 3 * 24 * 60 * 60 * 1000 });
+        res.cookie('jwt', jwtToken, { 
+            httpOnly: true, 
+            maxAge: 3 * 24 * 60 * 60 * 1000,
+            path: '/'
+        });
         res.status(200).json({ user: user._id });
 
     } catch (err) {
