@@ -14,7 +14,7 @@ const ContactList = () => {
     if (uid) {
       axios({
         method: "get",
-        url: `${process.env.REACT_APP_API_URL}api/contact/${uid}`,
+        url: `${process.env.REACT_APP_API_URL}api/contact`,
         withCredentials: true
       })
       .then((res) => setContacts(res.data))

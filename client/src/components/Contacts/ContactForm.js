@@ -23,7 +23,6 @@ const ContactForm = () => {
 
         if (lastname && firstname) {
             const data = {
-                userId: uid,
                 lastname,
                 firstname,
                 email,

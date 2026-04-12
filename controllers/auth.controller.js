@@ -70,9 +70,11 @@ module.exports.googleAuth = async (req, res) => {
             audience: process.env.GOOGLE_CLIENT_ID,
         });
         const { email, name, sub, picture } = ticket.getPayload();
+        console.log("Tentative de connexion Google par : " + email);
         
         // Restriction au domaine .jeece.fr
         if (!email.endsWith('@jeece.fr')) {
+            console.log("Accès refusé : domaine incorrect");
             return res.status(403).json({ errors: { email: 'Accès réservé aux membres de la JEECE (@jeece.fr)', password: '' } });
         }
 

@@ -18,16 +18,15 @@ app.use(cors({
   credentials: true
 }));
 
-// Jwt check for every GET request
-app.use((req, res, next) => {
-  if (req.method === "GET") {
-    return checkUser(req, res, next);
-  }
-  next();
-});
+// Jwt check for every request (identification de l'utilisateur)
+app.use(checkUser);
 
 app.get('/jwtid', requireAuth, (req, res) => {
-  res.status(200).send(res.locals.user._id);
+  if (res.locals.user) {
+    res.status(200).send(res.locals.user._id.toString());
+  } else {
+    res.status(200).send('No token');
+  }
 });
 
 // Routes
@@ -38,3 +37,6 @@ app.use('/api/contact', contactRoutes);
 app.listen(process.env.PORT, () => {
     console.log(`Server is running on port ${process.env.PORT}`);
 });
+
+module.exports = app;
+

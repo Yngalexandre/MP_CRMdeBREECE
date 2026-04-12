@@ -102,13 +102,16 @@
       input[type="submit"] {
         background: $color-1 !important;
         color: $white !important;
-        padding: 16px !important;
+        padding: 14px 45px !important;
         border-radius: 14px !important;
         font-weight: 600;
         text-transform: none;
         letter-spacing: 0.5px;
         border: none;
-        margin-top: 10px;
+        margin: 20px auto 10px auto !important;
+        display: block !important;
+        width: fit-content !important;
+        min-width: 180px;
         transition: 0.3s;
         font-size: 1rem;
         cursor: pointer;

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # SERVICE BACKEND
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./config/.env
+    restart: always
+
+  # SERVICE FRONTEND
+  frontend:
+    build:
+      context: ./client
+      args:
+        - REACT_APP_API_URL=http://localhost:5000/
+    ports:
+      - "3000:80" # On map le port 80 du docker sur le 3000 de ton PC
+    depends_on:
+      - backend
+    restart: always

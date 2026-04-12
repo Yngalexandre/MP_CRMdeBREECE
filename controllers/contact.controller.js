@@ -1,16 +1,11 @@
 const ContactModel = require('../models/contact.model.js');
 const ObjectID = require('mongoose').Types.ObjectId;
 
-// Lire tous les contacts d'un utilisateur
+// CRM COLLABORATIF : Lire TOUS les contacts de la base de données
 module.exports.readContacts = async (req, res) => {
-    const userId = req.params.id;
-
-    if (!ObjectID.isValid(userId))
-        return res.status(400).send('ID unknown : ' + userId);
-
     try {
-        // Mongoose 8: Pas de callback, on utilise await
-        const docs = await ContactModel.find({ userId: userId }).sort({ createdAt: -1 });
+        // On ne filtre plus par userId car tous les membres partagent la même liste
+        const docs = await ContactModel.find().sort({ lastname: 1 }); // Tri alphabétique par défaut
         res.status(200).send(docs);
     } catch (err) {
         console.log('Error to get data : ' + err);
@@ -18,13 +13,16 @@ module.exports.readContacts = async (req, res) => {
     }
 }
 
-// Créer un nouveau contact
+// Créer un nouveau contact (Accessible à tous les membres connectés)
 module.exports.createContact = async (req, res) => {
-    const { userId, lastname, firstname, email, phone, company, jobTitle, meetLocation, meetDate, socialLink, category, notes, status } = req.body;
+    // res.locals.user._id est maintenant disponible pour TOUTES les méthodes grâce au changement dans server.js
+    const userId = res.locals.user ? res.locals.user._id : "Inconnu";
+    
+    const { lastname, firstname, email, phone, company, jobTitle, meetLocation, meetDate, socialLink, category, notes, status } = req.body;
 
     try {
         const contact = await ContactModel.create({
-            userId,
+            userId, // On garde trace de qui l'a créé, mais tout le monde le verra
             lastname,
             firstname,
             email,
@@ -38,7 +36,7 @@ module.exports.createContact = async (req, res) => {
             notes,
             status
         });
-        console.log("Nouveau contact créé : " + contact._id);
+        console.log(`Nouveau contact [${contact.lastname}] ajouté par : ${userId}`);
         return res.status(201).json(contact);
     } catch (err) {
         console.log("Erreur création contact : " + err);
@@ -46,14 +44,14 @@ module.exports.createContact = async (req, res) => {
     }
 }
 
-// Mettre à jour un contact
+// Mettre à jour un contact (Tout membre connecté peut modifier)
 module.exports.updateContact = async (req, res) => {
     if (!ObjectID.isValid(req.params.id))
         return res.status(400).send('ID unknown : ' + req.params.id);
 
     try {
-        const updatedContact = await ContactModel.findByIdAndUpdate(
-            req.params.id,
+        const updatedContact = await ContactModel.findOneAndUpdate(
+            { _id: req.params.id }, // On ne restreint plus à l'userId du créateur
             {
                 $set: {
                     lastname: req.body.lastname,
@@ -70,28 +68,31 @@ module.exports.updateContact = async (req, res) => {
                     status: req.body.status
                 }
             },
-            { new: true, upsert: true, setDefaultsOnInsert: true }
+            { new: true }
         );
+        
+        if (!updatedContact) return res.status(404).send("Contact not found");
         return res.status(200).send(updatedContact);
     } catch (err) {
-        console.log("Erreur update contact : " + err);
         return res.status(500).send({ message: err });
     }
 }
 
-// Supprimer un contact
+// Supprimer un contact (Tout membre connecté peut supprimer)
 module.exports.deleteContact = async (req, res) => {
     if (!ObjectID.isValid(req.params.id))
         return res.status(400).send('ID unknown : ' + req.params.id);
 
     try {
-        const deletedContact = await ContactModel.findByIdAndDelete(req.params.id);
+        const deletedContact = await ContactModel.findOneAndDelete({
+            _id: req.params.id
+            // Plus de restriction userId ici pour le mode collaboratif
+        });
+
         if (!deletedContact) return res.status(404).send("Contact not found");
         
-        console.log("Contact supprimé : " + req.params.id);
         res.status(200).json({ message: "Successfully deleted.", id: deletedContact._id });
     } catch (err) {
-        console.log("Erreur delete contact : " + err);
         return res.status(500).send({ message: err });
     }
 }

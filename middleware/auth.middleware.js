@@ -15,9 +15,13 @@ module.exports.checkUser = (req, res, next) => {
                 res.cookie('jwt', '', { maxAge: 1 }); // Effacer le cookie en le remplaçant par une valeur vide
                 next(); //executer la suite du code
             } else {
-                let user = await UserModel.findById(decodedToken.id); // Trouver l'utilisateur par ID décodé
-                res.locals.user = user; // Stocker l'utilisateur dans res.locals pour y accéder dans les vues
-                console.log(res.locals.user);
+                let user = await UserModel.findById(decodedToken.id); 
+                if (user) {
+                    res.locals.user = user; 
+                    console.log("Utilisateur connecté identifié : " + user.email);
+                } else {
+                    res.locals.user = null;
+                }
                 next();
             }
         });
